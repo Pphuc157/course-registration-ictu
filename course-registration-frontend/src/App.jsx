@@ -170,7 +170,7 @@ export default function App() {
         }
       }
 
-      if (currentUser.role === 'ROLE_ADMIN') {
+      if ((currentUser.role === 'ROLE_ADMIN' || currentUser.role === 'ROLE_ACADEMIC')) {
         const allTuiRes = await axios.get(`${API}/admin/tuitions`, cfg);
         setAllTuitions(allTuiRes.data || []);
       }
@@ -1018,7 +1018,7 @@ export default function App() {
           )}
 
           {/* ==================== TAB PHÒNG ĐÀO TẠO: MỞ LỚP ==================== */}
-          {user.role === 'ROLE_ADMIN' && activeTab === 'admin-sections' && (
+          {(user.role === 'ROLE_ADMIN' || user.role === 'ROLE_ACADEMIC') && activeTab === 'admin-sections' && (
             <>
               <div className="card">
                 <div className="card-header">
