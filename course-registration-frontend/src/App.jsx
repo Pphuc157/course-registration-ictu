@@ -170,7 +170,7 @@ export default function App() {
         }
       }
 
-      if ((currentUser.role === 'ROLE_ADMIN' || currentUser.role === 'ROLE_ACADEMIC')) {
+      if (currentUser.role === 'ROLE_ADMIN' || currentUser.role === 'ROLE_ACADEMIC') {
         const allTuiRes = await axios.get(`${API}/admin/tuitions`, cfg);
         setAllTuitions(allTuiRes.data || []);
       }
@@ -538,6 +538,8 @@ export default function App() {
       : user.role === 'ROLE_LECTURER'
       ? 'Giảng Viên'
       : 'Phòng Đào Tạo';
+
+  const isAdmin = user.role === 'ROLE_ADMIN' || user.role === 'ROLE_ACADEMIC';
 
   return (
     <div className="app-shell">
@@ -1018,7 +1020,7 @@ export default function App() {
           )}
 
           {/* ==================== TAB PHÒNG ĐÀO TẠO: MỞ LỚP ==================== */}
-          {(user.role === 'ROLE_ADMIN' || user.role === 'ROLE_ACADEMIC') && activeTab === 'admin-sections' && (
+          {isAdmin && activeTab === 'admin-sections' && (
             <>
               <div className="card">
                 <div className="card-header">
@@ -1173,7 +1175,7 @@ export default function App() {
           )}
 
           {/* ==================== TAB PHÒNG ĐÀO TẠO: QUẢN LÝ HỌC PHÍ ==================== */}
-          {user.role === 'ROLE_ADMIN' && activeTab === 'admin-tuition' && (
+          {isAdmin && activeTab === 'admin-tuition' && (
             <div className="card">
               <div className="card-header">
                 <h3 className="card-title">
@@ -1270,7 +1272,7 @@ export default function App() {
                       <th>Hệ 4</th>
                       <th>Trạng Thái</th>
                       {user.role === 'ROLE_LECTURER' && <th>Sửa Điểm</th>}
-                      {user.role === 'ROLE_ADMIN' && <th>Khóa Sổ</th>}
+                      {isAdmin && <th>Khóa Sổ</th>}
                     </tr>
                   </thead>
                   <tbody>
@@ -1322,7 +1324,7 @@ export default function App() {
                               </button>
                             </td>
                           )}
-                          {user.role === 'ROLE_ADMIN' && (
+                          {isAdmin && (
                             <td>
                               <button className="btn btn-secondary btn-sm" onClick={() => handleToggleLockGrade(g.id)}>
                                 {g.isLocked ? 'Mở Khóa' : 'Khóa Điểm'}
@@ -1473,7 +1475,7 @@ export default function App() {
               </>
             )}
 
-            {user.role === 'ROLE_ADMIN' && (
+            {isAdmin && (
               <>
                 <button type="button" className="chip-btn" onClick={() => handleAskChatbot('Báo cáo tổng hợp đào tạo')}>
                   Báo Cáo Toàn Trường
