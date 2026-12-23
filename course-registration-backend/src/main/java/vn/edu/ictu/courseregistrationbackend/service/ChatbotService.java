@@ -202,7 +202,7 @@ public class ChatbotService {
                             "• Số lớp đã đăng ký: %d lớp (%d/25 tín chỉ tối đa).\n" +
                             "• Học phí tạm tính: %,d VNĐ.\n" +
                             "• Số học phần đã có điểm: %d môn | GPA tích lũy hiện tại: %.2f / 4.00.",
-                    myEnrs.size(), totalCredits, totalCredits * 450000L, myGrades.size(), gpa4
+                    myEnrs.size(), totalCredits, totalCredits * 674100L, myGrades.size(), gpa4
             );
         }
 
@@ -222,7 +222,7 @@ public class ChatbotService {
         }
 
         if (q.contains("học phí") || q.contains("tiền") || q.contains("nộp")) {
-            return "Đơn giá học phí chuẩn áp dụng trên hệ thống là 450.000 VNĐ / 01 tín chỉ. Hóa đơn tự động cập nhật khi bạn đăng ký/hủy môn và được Phòng Đào tạo xác nhận PAID sau khi thanh toán.";
+            return "Đơn giá học phí chuẩn áp dụng trên hệ thống là 674.100 VNĐ / 01 tín chỉ. Hóa đơn tự động cập nhật khi bạn đăng ký/hủy môn và được Phòng Đào tạo xác nhận PAID sau khi thanh toán.";
         }
 
         if (q.contains("lớp") || q.contains("còn chỗ") || q.contains("mở") || q.contains("môn")) {

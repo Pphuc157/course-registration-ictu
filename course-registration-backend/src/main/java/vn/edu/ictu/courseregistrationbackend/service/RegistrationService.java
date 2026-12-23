@@ -16,7 +16,7 @@ import java.util.Map;
 @RequiredArgsConstructor
 public class RegistrationService {
 
-    private static final BigDecimal CREDIT_PRICE = BigDecimal.valueOf(450000); // 450.000đ/tín chỉ
+    private static final BigDecimal CREDIT_PRICE = BigDecimal.valueOf(674100); // 674.100đ/tín chỉ (tham chiếu TOS331/TOS343)
     private final CourseSectionRepository sectionRepository;
     private final StudentRepository studentRepository;
     private final EnrollmentRepository enrollmentRepository;

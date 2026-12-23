@@ -115,7 +115,7 @@ export default function App() {
     roomId: 1,
     dayOfWeek: 7,
     startPeriod: 1,
-    endPeriod: 3,
+    endPeriod: 5,
   });
 
   const [showPwdModal, setShowPwdModal] = useState(false);
@@ -164,7 +164,7 @@ export default function App() {
           axios.get(`${API}/students/${currentUser.studentId}/enrollments`, cfg),
           axios.get(`${API}/students/${currentUser.studentId}/tuition`, cfg),
         ]);
-        setEnrollments(enrRes.data || []);
+        setEnrollments((enrRes.data || []).filter((e) => !e.status || e.status === 'REGISTERED'));
         setTuition(tuiRes.data || { totalCredits: 0, totalAmount: 0, status: 'UNPAID' });
       }
 
@@ -761,7 +761,7 @@ export default function App() {
                     </thead>
                     <tbody>
                       {filteredSections.map((sec) => {
-                        const isRegistered = enrollments.some((e) => e.section?.id === sec.id);
+                       const isRegistered = enrollments.some((e) => e.section?.id === sec.id && (!e.status || e.status === 'REGISTERED'));
                         const ratio = sec.maxSeats ? Math.min(100, Math.round((sec.currentSeats / sec.maxSeats) * 100)) : 0;
                         const barColor = ratio >= 100 ? '#dc2626' : ratio >= 85 ? '#d97706' : '#16a34a';
 
