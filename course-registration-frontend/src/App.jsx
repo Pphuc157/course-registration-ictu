@@ -14,8 +14,18 @@ const DAYS = [
 ];
 
 const PERIOD_HOURS = {
-  1: '07:00', 2: '07:55', 3: '08:50', 4: '09:50', 5: '10:45', 6: '13:00',
-  7: '13:55', 8: '14:50', 9: '15:50', 10: '16:45', 11: '18:00', 12: '18:55',
+  1: '06:45',
+  2: '07:40',
+  3: '08:40',
+  4: '09:40',
+  5: '10:35',
+  6: '13:00',
+  7: '13:55',
+  8: '14:55',
+  9: '15:55',
+  10: '16:50',
+  11: '18:15',
+  12: '19:10',
 };
 
 const PERIODS = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
@@ -175,7 +185,7 @@ export default function App() {
         setAllTuitions(allTuiRes.data || []);
       }
     } catch (err) {
-      setMsg({ type: 'error', text: 'Không thể kết nối máy chủ Backend (cổng 8080).' });
+      setMsg({ type: 'error', text: 'Không thể kết nối máy chủ Backend. Vui lòng thử lại sau.' });
     } finally {
       setLoading(false);
     }
@@ -433,7 +443,7 @@ export default function App() {
             <h1 className="hero-title">Hệ Thống Đăng Ký Tín Chỉ Và Hỗ Trợ Quản Lý Học Tập</h1>
           </div>
           <div style={{ fontSize: 12.5, opacity: 0.78, position: 'relative', zIndex: 1 }}>
-            Đồ Án Tốt Nghiệp Ngành CNTT • Phạm Công Phúc (DTC235200592)
+            Khóa Luận Tốt Nghiệp Ngành CNTT • Phạm Công Phúc (DTC235200592)
           </div>
         </div>
 
@@ -657,7 +667,7 @@ export default function App() {
                   <span className="stat-value" style={{ color: 'var(--primary)' }}>
                     {Number(tuition.totalAmount || 0).toLocaleString('vi-VN')} đ
                   </span>
-                  <div className="stat-sub">Đơn Giá: 450.000 đ / Tín Chỉ</div>
+                  <div className="stat-sub">Đơn Giá: 674.100 đ / Tín Chỉ</div>
                 </div>
                 <div className="stat-icon-box" style={{ background: '#f3e8ff', color: '#7e22ce' }}>
                   <Icon name="credit-card" size={20} />
